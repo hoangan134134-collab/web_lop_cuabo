@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanh Xuân 12A3 — Những Ngôi Sao Của 12A3</title> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       1. BẢNG MÀU & PHÔNG CHỮ CHỦ ĐẠO (SỬA TẠI ĐÂY ĐỂ ĐỔI TÔNG WEB)
+       ============================================================ */
+    :root {
+      --bg-cream: #F4F1EA;                     /* Màu nền kem ấm ở thanh trên cùng và khu vực Khoảnh Khắc */
+      --bg-cream-card: #FAF8F3;                /* Màu nền thẻ sáng nhẹ */
+      --ink-dark: #1C1B18;                     /* Màu chữ tối chính trên nền kem */
+      --ink-muted: #6E6A61;                    /* Màu chữ phụ xám nâu */
+      --bg-space: #0E1019;                     /* Màu nền đen xanh sâu thẳm của bầu trời sao */
+      --bg-space-mid: #141724;                 /* Màu nền chuyển sắc giữa bầu trời */
+      --gold: #F3DFB1;                         /* Màu vàng champagne chủ đạo (viền, chữ nhấn, sao) */
+      --gold-strong: #E8C988;                  /* Màu vàng đậm hơn khi di chuột vào nút */
+      --gold-dim: rgba(243, 223, 177, 0.25);   /* Màu viền vàng mờ nhẹ */
+      --gold-glow: rgba(243, 223, 177, 0.14);  /* Màu nền vàng trong suốt cho nút phụ */
+      --font-serif: 'Cormorant Garamond', Georgia, serif; /* Phông chữ tiêu đề nghệ thuật */
+      --font-sans: 'Plus Jakarta Sans', sans-serif;       /* Phông chữ nội dung, nút bấm */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth; /* Tạo hiệu ứng cuộn trang mượt mà khi bấm menu */
+    }
+
+    body {
+      background-color: var(--bg-cream); /* Nền mặc định toàn trang là màu kem */
+      color: var(--ink-dark);            /* Màu chữ mặc định là đen than */
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       2. THANH ĐIỀU HƯỚNG TRÊN CÙNG (HEADER)
+       ============================================================ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 68px;                                  /* Chiều cao thanh menu trên cùng */
+      background: rgba(244, 241, 234, 0.92);         /* Nền kem hơi trong suốt */
+      backdrop-filter: blur(12px);                   /* Hiệu ứng làm mờ nền phía sau khi cuộn */
+      border-bottom: 1px solid rgba(28, 27, 24, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-dark);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-style: italic;         /* Chữ nghiêng "Thanh Xuân" */
+      font-weight: 600;
+      font-size: 26px;            /* Cỡ chữ logo "Thanh Xuân" */
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      background: #E8E3D8;        /* Nền khung nhãn "12A3" */
+      color: #4A463F;             /* Màu chữ "12A3" */
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(28, 27, 24, 0.12);
+      background: #FAF8F3;
+      color: #C89B4B;             /* Màu biểu tượng nốt nhạc */
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-circle-btn:hover {
+      transform: scale(1.06);
+      background: #F0ECE1;
+    }
+
+    .icon-circle-btn.playing {
+      background: #F3DFB1;        /* Nền nút nhạc sáng vàng khi đang phát nhạc */
+      color: #1C1B18;
+      box-shadow: 0 0 14px rgba(232, 201, 136, 0.6);
+    }
+
+    .hamburger-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: var(--ink-dark);     /* Màu 3 gạch menu */
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       3. KHU VỰC BẦU TRỜI VŨ TRỤ 3D (PHẦN MÀU TỐI GIỮA TRANG)
+       ============================================================ */
+    .cosmos-section {
+      position: relative;
+      background: radial-gradient(ellipse at 50% 62%, #1C2033 0%, var(--bg-space-mid) 45%, var(--bg-space) 100%); /* Chuyển sắc nền vũ trụ */
+      color: #F7F3EA;
+      padding-top: 34px;
+      overflow: hidden;
+      min-height: 760px;          /* Chiều cao tối thiểu của khung bầu trời sao */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Dải bóng mờ chuyển tiếp mềm mại từ nền kem sang nền vũ trụ tối */
+    .cosmos-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background: linear-gradient(to bottom, rgba(244, 241, 234, 0.22), transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cosmos-header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 20px;
+      max-width: 680px;
+    }
+
+    .cosmos-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 6vw, 48px); /* Tự co giãn cỡ chữ tiêu đề trên điện thoại & máy tính */
+      font-weight: 500;
+      color: #EAE4D7;                    /* Màu chữ "Những Ngôi Sao Của 12A1" */
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+    }
+
+    .sparkle-divider {
+      margin: 10px auto 10px;
+      color: var(--gold);                /* Màu ngôi sao 4 cánh nhỏ ở giữa */
+      font-size: 14px;
+      text-shadow: 0 0 12px rgba(243, 223, 177, 0.8);
+    }
+
+    .cosmos-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(15px, 2.6vw, 18px);
+      color: rgba(243, 223, 177, 0.78);  /* Màu câu trích dẫn nghiêng */
+      margin-bottom: 22px;
+    }
+
+    /* Hàng 2 nút chính: Bầu trời 3D & Hồ sơ thành viên */
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn-gold {
+      background: var(--gold);           /* Nền vàng sáng của nút đang chọn */
+      color: var(--ink-dark);            /* Chữ đen trên nền vàng */
+      border: 1px solid var(--gold);
+      border-radius: 999px;              /* Bo tròn thành hình viên thuốc */
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(243, 223, 177, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .pill-btn-gold:hover {
+      background: var(--gold-strong);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn-dark {
+      background: rgba(255, 255, 255, 0.04); /* Nền tối trong suốt của nút phụ */
+      color: #E7E1D5;
+      border: 1px solid var(--gold-dim);     /* Viền vàng mảnh */
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+
+    .pill-btn-dark:hover {
+      border-color: var(--gold);
+      background: rgba(243, 223, 177, 0.1);
+    }
+
+    /* Khung chứa Canvas 3D bầu trời sao */
+    .starfield-wrapper {
+      position: relative;
+      width: 100%;
+      height: 540px;                     /* Chiều cao vùng tương tác 3D */
+      margin-top: -8px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .starfield-wrapper:active {
+      cursor: grabbing;
+    }
+
+    #starCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Thẻ nhãn nổi "Trái tim Ký ức 12A1 • Nhấp để hội tụ" */
+    .heart-pill {
+      position: absolute;
+      top: 41%;                          /* Vị trí theo chiều dọc */
+      right: 12px;                       /* Căn sát lề phải giống ảnh mẫu */
+      z-index: 12;
+      background: rgba(20, 23, 36, 0.78);
+      border: 1px solid rgba(243, 223, 177, 0.45);
+      color: var(--gold);
+      border-radius: 999px 0 0 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .heart-pill:hover {
+      background: rgba(243, 223, 177, 0.18);
+      border-color: var(--gold);
+      padding-right: 22px;
+    }
+
+    /* Lớp mây vàng mờ ở chân trời phía dưới bầu trời sao */
+    .horizon-clouds {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 145px;
+      pointer-events: none;
+      z-index: 5;
+      background:
+        radial-gradient(ellipse 35% 60% at 15% 95%, rgba(214, 176, 114, 0.45), transparent 70%),
+        radial-gradient(ellipse 40% 65% at 85% 95%, rgba(214, 176, 114, 0.48), transparent 70%),
+        radial-gradient(ellipse 50% 50% at 50% 100%, rgba(168, 134, 86, 0.35), transparent 75%),
+        linear-gradient(to top, rgba(18, 20, 30, 0.85) 0%, transparent 100%);
+    }
+
+    /* Hàng 3 nút điều khiển nhanh ở đáy khung bầu trời */
+    .bottom-controls {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 14;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: max-content;
+      max-width: 95vw;
+    }
+
+    .mini-pill {
+      background: rgba(22, 25, 38, 0.72);
+      border: 1px solid rgba(243, 223, 177, 0.35);
+      color: #EFE9DC;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+
+    .mini-pill.active,
+    .mini-pill:hover {
+      background: rgba(243, 223, 177, 0.22);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ============================================================
+       4. KHU VỰC HỒ SƠ 40 THÀNH VIÊN (ẨN/HIỆN KHI BẤM TAB)
+       ============================================================ */
+    .roster-panel {
+      display: none;
+      width: 100%;
+      max-width: 1040px;
+      padding: 16px 20px 64px;
+      z-index: 12;
+    }
+
+    .roster-panel.active {
+      display: block;
+    }
+
+    .roster-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--gold-dim);
+      border-radius: 999px;
+      padding: 10px 18px;
+      color: #F7F3EA;
+      font-size: 14px;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .group-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--gold-dim);
+      color: #DFD8C8;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--gold);
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Tự chia cột thẻ thành viên */
+      gap: 14px;
+    }
+
+    .member-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(243, 223, 177, 0.18);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      background: rgba(243, 223, 177, 0.08);
+    }
+
+    /* ============================================================
+       5. KHU VỰC THƯ VIỆN KHOẢNH KHẮC (PHẦN NỀN KEM PHÍA DƯỚI)
+       ============================================================ */
+    .moments-section {
+      background: var(--bg-cream);       /* Quay lại nền kem ấm #F4F1EA */
+      padding: 52px 20px 120px;
+      text-align: center;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #EFE4C8;               /* Nhãn vàng nhạt phía trên chữ Khoảnh Khắc */
+      color: #8A6A2C;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .moments-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+    }
+
+    .moments-subtitle {
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      max-width: 520px;
+      margin: 0 auto 34px;
+    }
+
+    .moments-grid {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Lưới ảnh kỷ niệm */
+      gap: 20px;
+      text-align: left;
+    }
+
+    .moment-card {
+      background: var(--bg-cream-card);
+      border: 1px solid rgba(28, 27, 24, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .moment-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(28, 27, 24, 0.08);
+    }
+
+    .moment-thumb {
+      width: 100%;
+      height: 200px;                     /* Chiều cao khung ảnh kỷ niệm */
+      object-fit: cover;
+      display: block;
+      background: #E6DFD1;
+    }
+
+    .moment-body {
+      padding: 16px 18px;
+    }
+
+    .moment-date {
+      font-size: 12px;
+      color: #9A7B3E;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .moment-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .moment-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       6. TRÌNH PHÁT NHẠC NỔI GÓC DƯỚI PHẢI (MINI PLAYER)
+       ============================================================ */
+    .floating-player {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      z-index: 50;
+      background: rgba(250, 248, 243, 0.96);
+      border: 1px solid rgba(28, 27, 24, 0.1);
+      border-radius: 999px;
+      padding: 8px 16px 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(28, 27, 24, 0.14);
+      backdrop-filter: blur(12px);
+      max-width: 310px;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .player-btn {
+      border: none;
+      background: transparent;
+      color: #5C584F;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .player-btn:hover {
+      background: rgba(28, 27, 24, 0.06);
+      color: var(--ink-dark);
+    }
+
+    .player-meta {
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .track-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ============================================================
+       7. CỬA SỔ POPUP (XEM LỜI NHẮN SAO, THƯ LỚP, PHÓNG TO ẢNH) & MENU
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(10, 12, 19, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #161926;
+      border: 1px solid rgba(243, 223, 177, 0.35);
+      color: #F5EFE2;
+      border-radius: 22px;
+      max-width: 460px;
+      width: 100%;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 223, 177, 0.25);
+      background: transparent;
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    .drawer-menu {
+      position: fixed;
+      top: 68px;
+      right: 16px;
+      z-index: 55;
+      background: #FAF8F3;
+      border: 1px solid rgba(28, 27, 24, 0.12);
+      border-radius: 16px;
+      padding: 10px;
+      min-width: 210px;
+      box-shadow: 0 14px 34px rgba(28, 27, 24, 0.14);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drawer-menu.open {
+      display: flex;
+    }
+
+    .drawer-link {
+      text-decoration: none;
+      color: var(--ink-dark);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      text-align: left;
+    }
+
+    .drawer-link:hover {
+      background: #EFECE3;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <!-- ============================================================
+       PHẦN 1: THANH HEADER TRÊN CÙNG (ĐỔI TÊN LỚP TẠI ĐÂY)
+       ============================================================ -->
+  <header class="topbar">
+    
+
+    <a href="#" class="brand">
+      <span class="brand-title">Thanh Xuân</span> <!-- Tiêu đề logo bên trái -->
+      <span class="brand-badge">12A3</span>   
+        <img src="./AN/logo.jpg" ALT="LOGO" width="50">
+    
+    </a>
+    
+
+    <div class="topbar-actions">
+      <!-- Nút bật/tắt nhạc góc trên -->
+      <button id="topMusicBtn" class="icon-circle-btn" title="Bật / Tắt nhạc nền" aria-label="Nhạc nền">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </button>
+
+      <!-- Nút mở menu 3 gạch -->
+      <button id="menuToggleBtn" class="hamburger-btn" title="Mở menu" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Danh sách mục trong Menu 3 gạch -->
+  <nav id="drawerMenu" class="drawer-menu">
+    <button class="drawer-link" onclick="switchToSky(); closeDrawer();">✨ Bầu trời 3D (37 vì sao)</button>
+    <button class="drawer-link" onclick="switchToRoster(); closeDrawer();">👥 Hồ sơ thành viên</button>
+    <button class="drawer-link" onclick="triggerConvergence(); closeDrawer();">☀️ Trái tim Ký ức 12A3</button>
+    <a class="drawer-link" href="#momentsSection" onclick="closeDrawer();">📷 Thư viện Khoảnh Khắc</a>
+  </nav>
+
+  <!-- ============================================================
+       PHẦN 2: BẦU TRỜI SAO 3D & HỒ SƠ THÀNH VIÊN
+       ============================================================ -->
+  <main class="cosmos-section">
+    <div class="cosmos-header">
+      <h1 class="cosmos-title">Những Ngôi Sao Của 12A3</h1> <!-- Tiêu đề chính trên bầu trời -->
+      <div class="sparkle-divider">✦</div>
+      <p class="cosmos-quote">“Mỗi người một ánh sáng, cùng nhau tạo nên cả bầu trời.”</p> <!-- Câu slogan dưới tiêu đề -->
+
+      <!-- 2 nút chuyển đổi chế độ xem -->
+      <div class="mode-switch">
+        <button id="btnSkyMode" class="pill-btn-gold" onclick="switchToSky()">
+          <span>✨</span> Bầu trời 3D (37 vì sao) <!-- Nút mở bầu trời sao 3D -->
+        </button>
+        <button id="btnRosterMode" class="pill-btn-dark" onclick="switchToRoster()">
+          <span>👥</span> Hồ sơ thành viên       <!-- Nút mở danh sách 36 thành viên -->
+        </button>
+      </div>
+    </div>
+
+    <!-- Khung bầu trời 3D tương tác -->
+    <div id="skyView" class="starfield-wrapper">
+      <canvas id="starCanvas"></canvas> <!-- Vùng vẽ 3D bằng JavaScript -->
+
+      <!-- Nhãn bên phải bấm để hội tụ các vì sao về Mặt trời -->
+      <button class="heart-pill" onclick="triggerConvergence()">
+        <span>🔆</span> Trái tim Ký ức 12A3 • Nhấp để hội tụ
+      </button>
+
+      <!-- Lớp mây vàng mờ ở chân trời -->
+      <div class="horizon-clouds"></div>
+
+      <!-- 3 nút chức năng nhỏ ở đáy bầu trời -->
+      <div class="bottom-controls">
+        <button id="ctrlHint" class="mini-pill" onclick="highlightRandomStar()">
+          <span>🖐️</span> Chạm để xem sao
+        </button>
+        <button id="ctrl3D" class="mini-pill active" onclick="resetCamera3D()">
+          <span>✨</span> Khám phá 3D
+        </button>
+        <button id="ctrlSun" class="mini-pill" onclick="focusSun()">
+          <span>☀️</span> Mặt trời
+        </button>
+      </div>
+    </div>
+
+    <!-- Khung danh sách Hồ sơ thành viên (hiện khi bấm nút "Hồ sơ thành viên") -->
+    <section id="rosterView" class="roster-panel">
+      <div class="roster-toolbar">
+        <input id="memberSearch" class="search-input" type="text" placeholder="Tìm tên thành viên hoặc biệt danh..." oninput="renderRoster()" />
+        <div class="group-filters" id="groupFilters">
+          <button class="filter-chip active" onclick="setGroupFilter('ALL', this)">Tất cả (36)</button>
+          <button class="filter-chip" onclick="setGroupFilter('Tổ 1', this)">Tổ 1</button>
+          <button class="filter-chip" onclick="setGroupFilter('Tổ 2', this)">Tổ 2</button>
+          <button class="filter-chip" onclick="setGroupFilter('Tổ 3', this)">Tổ 3</button>
+          <button class="filter-chip" onclick="setGroupFilter('Tổ 4', this)">Tổ 4</button>
+        </div>
+      </div>
+      <div id="membersGrid" class="members-grid"></div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       PHẦN 3: THƯ VIỆN KHOẢNH KHẮC (PHÍA DƯỚI TRANG)
+       ============================================================ -->
+  <section id="momentsSection" class="moments-section">
+    <div class="section-tag">📷 THƯ VIỆN KỶ NIỆM</div> <!-- Nhãn nhỏ màu vàng phía trên -->
+    <h2 class="moments-title">Khoảnh Khắc</h2>             <!-- Tiêu đề lớn khu vực ảnh -->
+    <p class="moments-subtitle">Những thước phim thanh xuân rực rỡ nhất của tập thể 12A3 dưới mái trường thân yêu.</p>
+
+    <div id="momentsGrid" class="moments-grid"></div>      <!-- Lưới ảnh được tạo tự động từ mảng MOMENTS bên dưới -->
+  </section>
+
+  <!-- ============================================================
+       PHẦN 4: TRÌNH PHÁT NHẠC NỔI GÓC DƯỚI PHẢI
+       ============================================================ -->
+  <div class="floating-player">
+    <div class="player-controls">
+      <button class="player-btn" onclick="prevTrack()" title="Bài trước">⏮</button>
+      <button id="playPauseBtn" class="player-btn" onclick="toggleMusic()" title="Phát / Tạm dừng">▶</button>
+      <button class="player-btn" onclick="nextTrack()" title="Bài tiếp">⏭</button>
+    </div>
+    <div class="player-meta">
+      <div id="trackTitle" class="track-title">Gymnopédie No. 1</div>       <!-- Tên bài hát hiển thị -->
+      <div id="trackArtist" class="track-artist">Erik Satie · Piano</div>   <!-- Tên nghệ sĩ hiển thị -->
+    </div>
+  </div>
+
+  <!-- Cửa sổ Popup dùng chung để xem chi tiết ngôi sao, thư lớp, hoặc ảnh phóng to -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PHẦN 5: MÃ JAVASCRIPT ĐIỀU KHIỂN DỮ LIỆU & HIỆU ỨNG 3D
+       ============================================================ -->
+  <script>
+    /* ------------------------------------------------------------
+       A. DANH SÁCH 40 THÀNH VIÊN (SỬA TÊN, TỔ, MÀU SAO, LỜI NHẮN TẠI ĐÂY)
+       - Muốn thêm/bớt người: thêm hoặc xóa các dòng trong ngoặc nhọn { ... }
+       - Màu sao gợi ý: '#F3DFB1' (vàng ấm), '#BFD7EA' (xanh băng), '#F4C2C2' (hồng phấn), '#D9D2E9' (tím nhạt)
+       ------------------------------------------------------------ */
+    const MEMBERS = [
+      { id: 1,  name: "Hoàng An",           group: "Tổ 2", role: "Đảng Viên",     color: "#F3DFB1", quote: "Cảm ơn 12A3 đã biến những ngày ôn thi căng thẳng thành thanh xuân rực rỡ nhất." },
+      { id: 2,  name: "Phan Tiến Anh",      group: "Tổ 4", role: "Tổ trưởng Tổ 2",     color: "#BFD7EA", quote: "Chúc các bạn 12A3 luôn giữ vững phong độ và bứt phá ngoạn mục trong năm cuối cấp." },
+      { id: 3,  name: "Nguyễn Hoàng Gia Bảo",group: "Tổ 2", role: "Thành viên",    color: "#F4C2C2", quote: "Chúc tập thể 12A3 một năm học thật rực rỡ, đoàn kết và đầy ắp tiếng cười." },
+      { id: 4,  name: "Phùng Hữu Đức Cường",group: "Tổ 4", role: "Thành viên",     color: "#F3DFB1", quote: "Chúc 36 mảnh ghép của 12A3 đều chạm tay tới ngôi trường đại học mơ ước." },
+      { id: 5,  name: "Lê Thị Ngọc Chi",    group: "Tổ 3", role: "Thành viên",     color: "#D9D2E9", quote: " Chúc các bạn luôn tràn đầy năng lượng, học hết sức và chơi hết mình." },
+      { id: 6,  name: "Đặng Khánh Duy",     group: "Tổ 2", role: "Thành viên",       color: "#F4C2C2", quote: "Chúc 12A3 có một thanh xuân thật đẹp và không hối tiếc dưới mái trường này." },
+      { id: 7,  name: "Vũ Trí Dương",       group: "Tổ 3", role: "Thành viên",     color: "#F3DFB1", quote: " Chúc mọi ước mơ của các thành viên 12A3 đều sớm trở thành hiện thực." },
+      { id: 8,  name: "Võ Hà Lâm Điền",     group: "Tổ 2", role: "Thành viên:",       color: "#BFD7EA", quote: "Chúc các bạn luôn tự tin, bản lĩnh và vững vàng trước mọi kỳ thi sắp tới."},
+      { id: 9,  name: "Vi Minh HÀ",         group: "Tổ 4", role: "Thành viên",     color: "#F4C2C2", quote: "Chúc tập thể lớp mình mãi gắn bó, yêu thương và đồng hành cùng nhau." },
+      { id: 10, name: "Tràn Thị Mỹ Hạnh",   group: "Tổ 3", role: "Thành viên",     color: "#F3DFB1", quote: "  Chúc 12A3 gặt hái được thật nhiều thành tích cao và làm rạng danh lớp mình." },
+
+      { id: 11, name: "Huỳnh Bá Gia Hân",   group: "Tổ 2", role: "Thành viên", color: "#F3DFB1", quote: "Chúc các bạn luôn giữ được ngọn lửa đam mê và sự nhiệt huyết của tuổi trẻ." },
+      { id: 12, name: "Nguyễn Hoàng Gia Hân",group: "Tổ 4", role: "Thành viên",        color: "#F4C2C2", quote: "Chúc 36 trái tim 12A3 luôn đập chung một nhịp đoàn kết và quyết tâm." },
+      { id: 13, name: "Phan Hải Hậu",       group: "Tổ 1", role: "TTổ trưởng Tổ 2",     color: "#BFD7EA", quote: "Chúc các bạn vượt qua mọi áp lực thi cử một cách nhẹ nhàng và xuất sắc nhất." },
+      { id: 14, name: "Lê Thị Mai Hoàng",   group: "Tổ 3", role: "Thành viên",     color: "#D9D2E9", quote: "Chúc năm cuối cấp của 12A3 sẽ là những trang nhật ký tuyệt vời nhất." },
+      { id: 15, name: "Ngô thị thu hồng",   group: "Tổ 3", role: "Thành viên",     color: "#F3DFB1", quote: " Chúc từng thành viên 12A3 luôn mạnh khỏe, bình an và gặp nhiều may mắn." },
+      { id: 16, name: "Lê Như Huy",         group: "Tổ 1", role: "Thành viên",     color: "#F4C2C2", quote: "Chúc các bạn luôn sáng tạo, năng động và tỏa sáng theo cách riêng của mình." },
+      { id: 17, name: "Nguyễn Xuân Ngọc Kỳ",group: "Tổ 1", role: "Thành viên",     color: "#BFD7EA", quote: " Chúc 12A3 bách chiến bách thắng trong kỳ thi tốt nghiệp THPT sắp tới." },
+      { id: 18, name: "Võ Trần Anh Khoa",   group: "Tổ 1", role: "Thành viên",     color: "#F3DFB1", quote: "Chúc tình bạn của 12A3 sẽ mãi bền chặt dù sau này mỗi người một phương." },
+      { id: 19, name: "Phan Duy Lai",       group: "Tổ 2", role: "Thành viên",     color: "#F4C2C2", quote: " Chúc các bạn luôn kiên trì với mục tiêu đã chọn và không bao giờ bỏ cuộc." },
+      { id: 20, name: "Võ thị Nhật Lệ",     group: "Tổ 3", role: "Thành viên",     color: "#D9D2E9", quote: " Chúc 12A3 có thật nhiều kỷ niệm đáng nhớ trong những ngày tháng cuối cùng bên nhau." },
+
+      { id: 21, name: "Phạm Ngọc Hoàng Long", group: "Tổ 3", role: "Tổ trưởng Tổ 3", color: "#BFD7EA", quote: "Chúc các bạn luôn lạc quan, yêu đời và biến mọi thử thách thành cơ hội." },
+      { id: 22, name: "Nguyễn Thảo My",      group: "Tổ 1", role: "lớp TRƯỞNG",     color: "#F4C2C2", quote: "Chúc 36 chiến binh 12A3 luôn vững tay chèo, vượt sóng lớn vươn ra biển rộng." },
+      { id: 23, name: "Phạm Thị Kim Ngân",   group: "Tổ 1", role: "Thành viên",     color: "#F3DFB1", quote: " Chúc các bạn đạt được những con số điểm số thật ấn tượng và tự hào." },
+      { id: 24, name: "Trương Gia Bảo Ngọc", group: "Tổ 1", role: "Thành viên",     color: "#F4C2C2", quote: "Chúc 12A3 luôn là một gia đình nhỏ ấm áp, sẻ chia mọi buồn vui." },
+      { id: 25, name: "Lê Thị Thu Nhạn",     group: "Tổ 3", role: "Thành viên",     color: "#BFD7EA", quote: "Chúc các bạn đủ bản lĩnh để chinh phục những đỉnh cao tri thức mới." },
+      { id: 26, name: "Lê Thị Yến Nhi",      group: "Tổ 2", role: "Thành viên",     color: "#D9D2E9", quote: "Chúc nụ cười luôn nở trên môi của tất cả các thành viên 12A3 mỗi ngày đến lớp." },
+      { id: 27, name: "Trần Thụy Phương Nhi",group: "Tổ 4", role: "Thành viên",     color: "#F3DFB1", quote: "Chúc các bạn sau này dù đi đâu cũng luôn tự hào vì từng là một phần của 12A3." },
+      { id: 28, name: "Nguyễn Thị Quỳnh Như", group: "Tổ 2", role: "Tổ trưởng Tổ 3",     color: "#F4C2C2", quote: "Chúc 12A3 sẽ có một mùa kỷ yếu thật lung linh và đong đầy cảm xúc." },
+      { id: 29, name: "Nguyễn Thị Hoàng Oanh",group: "Tổ 2", role: "Thành viên",     color: "#BFD7EA", quote: "Chúc các bạn luôn tỉnh táo, minh mẫn và làm bài thi thật tốt." },
+      { id: 30, name: "Lê TRịnh Kỳ Tâm",      group: "Tổ 2", role: "Thành viên",     color: "#F3DFB1", quote: "Chúc tập thể 12A3 luôn dẫn đầu trong mọi phong trào và hoạt động của trường." },
+
+      { id: 31, name: "Nguyễn Dặng Hoàng Cẩm Tiên",  group: "Tổ 2", role: "Tổ trưởng Tổ 4", color: "#F4C2C2", quote: "Chúc các bạn trân trọng từng khoảnh khắc quý giá của năm học lớp 12 này." },
+      { id: 32, name: "Lại Việt Tiến",    group: "Tổ 4", role: "Thành viên",     color: "#BFD7EA", quote: "Chúc 36 ngôi sao của 12A3 sẽ luôn tỏa sáng rực rỡ trên bầu trời tương lai." },
+      { id: 33, name: "Nguyễn Khánh Toàn",        group: "Tổ 4", role: "Thành viên",     color: "#F3DFB1", quote: " Chúc các bạn vượt vũ môn thành công và mở ra cánh cửa tương lai tươi sáng." },
+      { id: 34, name: "Nguyễn Đức Thái",       group: "Tổ 4", role: "Thành viên",     color: "#D9D2E9", quote: "Chúc 12A3 mãi giữ được chất riêng độc đáo và tinh thần đồng đội tuyệt vời." },
+      { id: 35, name: "Phạm Tiến Thành",      group: "Tổ 4", role: "Thành viên",     color: "#F4C2C2", quote: "Chúc mọi nỗ lực thầm lặng của các bạn hôm nay sẽ đơm hoa kết trái ngọt ngào." },
+      { id: 36, name: "Văn Thị Bảo Trâm",     group: "Tổ 4", role: "Thành viên",     color: "#BFD7EA", quote: "Chúc 12A3 một chặng đường về đích thật trọn vẹn, viên mãn và thành công rực rỡ" },
+    
+    ]
+
+    /* ------------------------------------------------------------
+       B. DANH SÁCH ẢNH KỶ NIỆM PHẦN "KHOẢNH KHẮC"
+       - Muốn dùng ảnh thật của lớp: thay image: null thành image: "ten-file-anh.jpg" (hoặc link ảnh)
+       ------------------------------------------------------------ */
+    const MOMENTS = [
+      {
+        title: "Hội Chợ xuân",
+        date: "Tháng 1 · Năm học 2026(lớp 11a3)",
+        desc: "Vừa dựng xong chiếc cổng tre mộc mạc trang trí gian hàng là cả lớp lao ngay vào hội trại xuân kiêm phiên chợ đồ ăn rộn ràng tiếng cười và hương thơm ngào ngạt. Chẳng cần cầu kỳ, chỉ cần khoảnh khắc cùng nhau dựng cổng, bày biện món ngon rồi hò hét bán hàng hết mình là đủ lưu giữ trọn vẹn một mùa thanh xuân đáng nhớ.",
+        image: "AN/hoi xuaan.jpg", // Thay null bằng đường dẫn ảnh thật, ví dụ: "images/khai-giang.jpg"
+        palette: ["#E8C988", "#2B324B"]
+      },
+      {
+        title: "Hội Trại Thanh Xuân 40 năm thành lập trường",
+        date: "Tháng 11 · Kỷ niệm rực rỡ(lớp 10a3)",
+        desc: "Hồi đó mới vào lớp 10 được hai tháng, đứa nào cũng còn bỡ ngỡ, vậy mà cả lớp đã dốc sức dựng cổng trại, nhóm làm đồ ăn tất bật bán hàng rồi cùng nhau trải qua hội trại 3 ngày 2 đêm rực rỡ nhất thanh xuân. Nhìn lại một cách công bằng, cổng trại của lớp có thể chưa quá hoành tráng như các anh chị khóa trên, gian hàng đôi lúc còn cuống vì đông khách, nhưng tinh thần lăn xả, chịu khó và sự gắn kết của từng thành viên là điều không ai phủ nhận được. Ba ngày hai đêm trôi qua nhanh như chớp, để lại biết bao tiếng cười, giọt mồ hôi và một tập thể thật sự hiểu nhau hơn sau cột mốc đầu cấp đầy đáng nhớ ấy",
+        image:"AN/anh.jpg", // Thay null bằng đường dẫn ảnh thật, ví dụ: "images/hoi-trai.jpg"
+        palette: ["#F4C2C2", "#252B42"]
+      },
+      {
+        title: "Kỉ niệm 20/10 cuối cùng của tuổi học trò ",
+        date: "Tháng 10 · Mùa hoa phượng nở",
+        desc: "",
+        image: null, // Thay null bằng đường dẫn ảnh thật, ví dụ: "images/ky-yeu.jpg"
+        palette: ["#BFD7EA", "#1E2438"]
+      }
+    ];
+
+    /* ------------------------------------------------------------
+       C. NỘI DUNG BỨC THƯ KỶ YẾU KHI BẤM VÀO MẶT TRỜI / HỘI TỤ
+       ------------------------------------------------------------ */
+    function openHeartLetter() {
+      const html = `
+        <div style="text-align:center; padding: 6px 4px;">
+          <div style="color:#F3DFB1; font-size:26px; margin-bottom:6px;">☀️</div>
+          <h3 style="font-family:var(--font-serif); font-size:28px; color:#F3DFB1; margin-bottom:12px;">
+            Trái Tim Ký Ức 12A3
+          </h3>
+          <p style="font-size:14.5px; line-height:1.75; color:#E8E2D5; margin-bottom:14px;">
+            Gửi 36 vì sao thân yêu của 12A3, vậy là chuyến tàu mang số hiệu Thanh Xuân sắp cập bến trưởng thành.
+            Cảm ơn vì đã cùng nhau đi qua những ngày nắng đẹp nhất, cùng cười, cùng khóc và cùng lớn lên dưới một mái nhà.
+          </p>
+          <p style="font-family:var(--font-serif); font-style:italic; font-size:18px; color:#F3DFB1;">
+            “Dù bay xa đến đâu, chỉ cần ngoảnh lại, Mặt trời 12A3 vẫn luôn ở đây chờ các cậu.”
+          </p>
+        </div>
+      `;
+      openModal(html);
+    }
+
+    /* ============================================================
+       D. ENGINE VẼ BẦU TRỜI SAO 3D TRÊN CANVAS (KHÔNG CẦN SỬA NẾU KHÔNG ĐỔI HIỆU ỨNG)
+       ============================================================ */
+    const canvas = document.getElementById("starCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = 0, height = 0;
+    let rotY = 0.35;          // Góc xoay ngang ban đầu của bầu trời 3D
+    let rotX = 0.28;          // Góc nghiêng dọc ban đầu
+    let targetRotY = 0.35;
+    let targetRotX = 0.28;
+    let zoom = 1.0;           // Mức phóng to / thu nhỏ
+    let targetZoom = 1.0;
+    let autoSpin = true;      // Tự động xoay nhẹ bầu trời
+    let isDragging = false;
+    let lastMouseX = 0, lastMouseY = 0;
+    let converged = false;    // Trạng thái hội tụ về Mặt trời
+    let convergeProgress = 0;
+    let highlightedStarId = null;
+
+    // Tạo tọa độ 3D trên các vòng quỹ đạo cho 40 vì sao thành viên
+    const stars3D = MEMBERS.map((member, idx) => {
+      const ring = idx % 4; // Chia thành 4 vòng quỹ đạo đồng tâm quanh Mặt trời
+      const radius = 95 + ring * 52 + (idx % 3) * 12;
+      const angle = (idx / MEMBERS.length) * Math.PI * 2 * 2.4 + ring * 0.9;
+      const yOffset = ((idx % 7) - 3) * 22;
+      return {
+        member,
+        baseX: Math.cos(angle) * radius,
+        baseY: yOffset,
+        baseZ: Math.sin(angle) * radius,
+        size: idx % 5 === 0 ? 7.5 : (idx % 2 === 0 ? 5.8 : 4.6),
+        twinklePhase: idx * 0.7,
+        screenX: 0,
+        screenY: 0,
+        screenScale: 1
+      };
+    });
+
+    // Tạo thêm 130 hạt sao nền lấp lánh xa xăm
+    const bgDust = Array.from({ length: 130 }, (_, i) => ({
+      x: Math.sin(i * 19.3) * 420,
+      y: Math.cos(i * 7.7) * 260,
+      z: Math.sin(i * 11.1) * 420,
+      r: (i % 3) * 0.6 + 0.6,
+      alpha: (i % 5) * 0.12 + 0.2
+    }));
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function project3D(x, y, z) {
+      // Xoay quanh trục Y
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const x1 = x * cosY - z * sinY;
+      const z1 = z * cosY + x * sinY;
+
+      // Xoay quanh trục X
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = z1 * cosX + y * sinX;
+
+      const fov = 560 * zoom;
+      const scale = fov / (fov + z2 + 260);
+      return {
+        x: width / 2 + x1 * scale,
+        y: height * 0.54 + y2 * scale, // Tâm Mặt trời đặt hơi thấp giống ảnh mẫu
+        scale,
+        z: z2
+      };
+    }
+
+    function drawFrame(time) {
+      ctx.clearRect(0, 0, width, height);
+
+      if (autoSpin && !isDragging) {
+        targetRotY += 0.0018;
+      }
+      rotY += (targetRotY - rotY) * 0.08;
+      rotX += (targetRotX - rotX) * 0.08;
+      zoom += (targetZoom - zoom) * 0.08;
+
+      const targetConv = converged ? 0.62 : 0;
+      convergeProgress += (targetConv - convergeProgress) * 0.06;
+
+      // 1. Vẽ bụi sao nền
+      bgDust.forEach(d => {
+        const p = project3D(d.x, d.y, d.z);
+        if (p.scale > 0) {
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(243, 223, 177, ${d.alpha * 0.7})`;
+          ctx.arc(p.x, p.y, d.r * p.scale, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // 2. Vẽ các vòng quỹ đạo elip mờ quanh Mặt trời
+      [95, 147, 199, 251].forEach((r, idx) => {
+        ctx.beginPath();
+        const steps = 72;
+        for (let i = 0; i <= steps; i++) {
+          const a = (i / steps) * Math.PI * 2;
+          const rScaled = r * (1 - convergeProgress * 0.55);
+          const p = project3D(Math.cos(a) * rScaled, 0, Math.sin(a) * rScaled);
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.strokeStyle = `rgba(243, 223, 177, ${0.14 - idx * 0.02})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+
+      // 3. Vẽ Mặt trời trung tâm rực sáng
+      const sunPos = project3D(0, 0, 0);
+      const sunPulse = 1 + Math.sin(time * 0.0025) * 0.05;
+      const sunRadius = 32 * sunPos.scale * sunPulse * (1 + convergeProgress * 0.35);
+
+      const sunGlow = ctx.createRadialGradient(sunPos.x, sunPos.y, 2, sunPos.x, sunPos.y, sunRadius * 3.8);
+      sunGlow.addColorStop(0, "rgba(255, 250, 232, 0.98)");
+      sunGlow.addColorStop(0.28, "rgba(243, 223, 177, 0.65)");
+      sunGlow.addColorStop(0.65, "rgba(232, 195, 120, 0.16)");
+      sunGlow.addColorStop(1, "rgba(232, 195, 120, 0)");
+
+      ctx.beginPath();
+      ctx.fillStyle = sunGlow;
+      ctx.arc(sunPos.x, sunPos.y, sunRadius * 3.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.fillStyle = "#FFF9E6";
+      ctx.arc(sunPos.x, sunPos.y, sunRadius * 0.78, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4. Sắp xếp và vẽ 40 vì sao thành viên theo chiều sâu 3D
+      const projectedStars = stars3D.map(s => {
+        const factor = 1 - convergeProgress * 0.62;
+        const p = project3D(s.baseX * factor, s.baseY * factor, s.baseZ * factor);
+        s.screenX = p.x;
+        s.screenY = p.y;
+        s.screenScale = p.scale;
+        return { star: s, proj: p };
+      }).sort((a, b) => b.proj.z - a.proj.z);
+
+      projectedStars.forEach(({ star, proj }) => {
+        if (proj.scale <= 0) return;
+        const twinkle = 0.82 + Math.sin(time * 0.003 + star.twinklePhase) * 0.18;
+        const isHighlighted = star.member.id === highlightedStarId;
+        const r = star.size * proj.scale * twinkle * (isHighlighted ? 1.55 : 1);
+
+        // Quầng sáng mềm quanh mỗi ngôi sao
+        const glow = ctx.createRadialGradient(proj.x, proj.y, 0, proj.x, proj.y, r * 3.2);
+        glow.addColorStop(0, star.member.color);
+        glow.addColorStop(0.45, star.member.color + "66");
+        glow.addColorStop(1, "rgba(0,0,0,0)");
+
+        ctx.beginPath();
+        ctx.fillStyle = glow;
+        ctx.arc(proj.x, proj.y, r * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Lõi sao sáng
+        ctx.beginPath();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.arc(proj.x, proj.y, r * 0.68, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Nếu ngôi sao đang được chọn nổi bật thì hiện tên ngay bên cạnh
+        if (isHighlighted) {
+          ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "#F3DFB1";
+          ctx.textAlign = "center";
+          ctx.fillText(`✦ ${star.member.name}`, proj.x, proj.y - r * 2.4);
+        }
+      });
+
+      requestAnimationFrame(drawFrame);
+    }
+    requestAnimationFrame(drawFrame);
+
+    // Xử lý kéo chuột / vuốt màn hình để xoay bầu trời 3D
+    let pointerDownX = 0, pointerDownY = 0;
+    canvas.addEventListener("pointerdown", e => {
+      isDragging = true;
+      pointerDownX = lastMouseX = e.clientX;
+      pointerDownY = lastMouseY = e.clientY;
+    });
+
+    window.addEventListener("pointermove", e => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastMouseX;
+      const dy = e.clientY - lastMouseY;
+      targetRotY += dx * 0.006;
+      targetRotX = Math.max(-0.55, Math.min(0.85, targetRotX + dy * 0.005));
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+    });
+
+    window.addEventListener("pointerup", e => {
+      if (!isDragging) return;
+      const moved = Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY);
+      isDragging = false;
+      // Nếu chỉ bấm nhẹ (không kéo) thì kiểm tra xem có trúng ngôi sao hay Mặt trời không
+      if (moved < 6) {
+        handleCanvasTap(e.clientX, e.clientY);
+      }
+    });
+
+    // Cuộn chuột để phóng to / thu nhỏ
+    canvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      targetZoom = Math.max(0.72, Math.min(1.55, targetZoom - e.deltaY * 0.0007));
+    }, { passive: false });
+
+    function handleCanvasTap(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      // Kiểm tra chạm Mặt trời
+      const sunPos = project3D(0, 0, 0);
+      if (Math.hypot(x - sunPos.x, y - sunPos.y) < 36) {
+        openHeartLetter();
+        return;
+      }
+
+      // Kiểm tra chạm vào ngôi sao gần nhất
+      let closest = null;
+      let minDist = 26;
+      stars3D.forEach(s => {
+        const d = Math.hypot(x - s.screenX, y - s.screenY);
+        if (d < minDist) {
+          minDist = d;
+          closest = s.member;
+        }
+      });
+
+      if (closest) {
+        openMemberModal(closest);
+      }
+    }
+
+    /* ============================================================
+       E. CÁC HÀM TƯƠNG TÁC NÚT BẤM & HIỂN THỊ DỮ LIỆU
+       ============================================================ */
+    function openMemberModal(m) {
+      highlightedStarId = m.id;
+      const html = `
+        <div style="text-align:center; padding-top:6px;">
+          <span style="display:inline-block; background:rgba(243,223,177,0.16); color:#F3DFB1; border:1px solid rgba(243,223,177,0.35); border-radius:999px; padding:4px 12px; font-size:12px; margin-bottom:10px;">
+            Vì sao #${m.id} · ${m.group}
+          </span>
+          <h3 style="font-family:var(--font-serif); font-size:30px; color:#F7F3EA; margin-bottom:4px;">${m.name}</h3>
+          <div style="font-size:13px; color:#F3DFB1; margin-bottom:16px;">${m.role}</div>
+          <p style="font-family:var(--font-serif); font-style:italic; font-size:19px; line-height:1.6; color:#EAE4D7; background:rgba(255,255,255,0.04); padding:16px; border-radius:14px; border:1px solid rgba(243,223,177,0.16);">
+            “${m.quote}”
+          </p>
+        </div>
+      `;
+      openModal(html);
+    }
+
+    function switchToSky() {
+      document.getElementById("skyView").style.display = "block";
+      document.getElementById("rosterView").classList.remove("active");
+      document.getElementById("btnSkyMode").className = "pill-btn-gold";
+      document.getElementById("btnRosterMode").className = "pill-btn-dark";
+      resizeCanvas();
+    }
+
+    function switchToRoster() {
+      document.getElementById("skyView").style.display = "none";
+      document.getElementById("rosterView").classList.add("active");
+      document.getElementById("btnSkyMode").className = "pill-btn-dark";
+      document.getElementById("btnRosterMode").className = "pill-btn-gold";
+      renderRoster();
+    }
+
+    let currentGroup = "ALL";
+    function setGroupFilter(group, btn) {
+      currentGroup = group;
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderRoster();
+    }
+
+    function renderRoster() {
+      const keyword = (document.getElementById("memberSearch").value || "").toLowerCase().trim();
+      const grid = document.getElementById("membersGrid");
+      const filtered = MEMBERS.filter(m => {
+        const matchGroup = currentGroup === "ALL" || m.group === currentGroup;
+        const matchText = m.name.toLowerCase().includes(keyword) || m.role.toLowerCase().includes(keyword);
+        return matchGroup && matchText;
+      });
+
+      grid.innerHTML = filtered.map(m => `
+        <div class="member-card" onclick='openMemberModal(${JSON.stringify(m).replace(/'/g, "&#39;")})'>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="width:10px; height:10px; border-radius:50%; background:${m.color}; box-shadow:0 0 10px ${m.color};"></span>
+            <span style="font-size:11.5px; color:rgba(243,223,177,0.75);">${m.group} · #${m.id}</span>
+          </div>
+          <div style="font-family:var(--font-serif); font-size:21px; font-weight:600; color:#F7F3EA; margin-bottom:2px;">${m.name}</div>
+          <div style="font-size:12px; color:#F3DFB1; margin-bottom:8px;">${m.role}</div>
+          <div style="font-size:12.5px; color:rgba(235,230,220,0.75); line-height:1.45;">“${m.quote}”</div>
+        </div>
+      `).join("");
+    }
+
+    function triggerConvergence() {
+      switchToSky();
+      converged = !converged;
+      if (converged) {
+        setTimeout(() => openHeartLetter(), 650);
+      }
+    }
+
+    function highlightRandomStar() {
+      switchToSky();
+      const randomMember = MEMBERS[Math.floor(Math.random() * MEMBERS.length)];
+      highlightedStarId = randomMember.id;
+      openMemberModal(randomMember);
+    }
+
+    function resetCamera3D() {
+      switchToSky();
+      converged = false;
+      targetZoom = 1.0;
+      targetRotX = 0.28;
+      setActiveMiniPill("ctrl3D");
+    }
+
+    function focusSun() {
+      switchToSky();
+      targetZoom = 1.32;
+      targetRotX = 0.2;
+      setActiveMiniPill("ctrlSun");
+      openHeartLetter();
+    }
+
+    function setActiveMiniPill(id) {
+      document.querySelectorAll(".mini-pill").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    // Dựng lưới Khoảnh Khắc phía dưới
+    function renderMoments() {
+      const grid = document.getElementById("momentsGrid");
+      grid.innerHTML = MOMENTS.map((item, idx) => {
+        // Nếu chưa gắn ảnh thật thì tạo ảnh minh họa nghệ thuật tự động
+        const fallbackSvg = `data:image/svg+xml;utf8,${encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" width="600" height="360">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${item.palette[1]}"/>
+                <stop offset="100%" stop-color="#111420"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="360" fill="url(#g)"/>
+            <circle cx="460" cy="95" r="46" fill="${item.palette[0]}" fill-opacity="0.32"/>
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#F3DFB1" font-family="Georgia, serif" font-size="26" font-style="italic">12A1 · Thanh Xuân</text>
+          </svg>
+        `)}`;
+        const imgSrc = item.image || fallbackSvg;
+        return `
+          <article class="moment-card" onclick="openMomentModal(${idx})">
+            <img class="moment-thumb" src="${imgSrc}" alt="${item.title}" />
+            <div class="moment-body">
+              <div class="moment-date">${item.date}</div>
+              <h3 class="moment-name">${item.title}</h3>
+              <p class="moment-desc">${item.desc}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+    renderMoments();
+
+    function openMomentModal(idx) {
+      const item = MOMENTS[idx];
+      openModal(`
+        <div>
+          <div style="font-size:12px; color:#F3DFB1; margin-bottom:6px;">${item.date}</div>
+          <h3 style="font-family:var(--font-serif); font-size:28px; color:#F7F3EA; margin-bottom:10px;">${item.title}</h3>
+          <p style="font-size:14.5px; line-height:1.65; color:#DFD9CC;">${item.desc}</p>
+        </div>
+      `);
+    }
+
+    function openModal(innerHtml) {
+      document.getElementById("modalContent").innerHTML = innerHtml;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    // Menu 3 gạch góc trên phải
+    const menuBtn = document.getElementById("menuToggleBtn");
+    const drawerMenu = document.getElementById("drawerMenu");
+    menuBtn.addEventListener("click", () => drawerMenu.classList.toggle("open"));
+    function closeDrawer() { drawerMenu.classList.remove("open"); }
+
+    /* ============================================================
+       F. TRÌNH PHÁT NHẠC PIANO TÍCH HỢP (HOẶC THAY BẰNG FILE MP3 RIÊNG)
+       ============================================================ */
+    const TRACKS = [
+      { title: "Gymnopédie No. 1", artist: "Erik Satie · Piano", notes: [392.0, 493.88, 440.0, 369.99, 329.63, 293.66, 329.63, 369.99] },
+      { title: "Thanh Xuân Rực Rỡ", artist: "12A1 · Kỷ Yếu", notes: [261.63, 329.63, 392.0, 523.25, 493.88, 392.0, 329.63, 293.66] }
+    ];
+    let trackIndex = 0;
+    let isPlaying = false;
+    let audioCtx = null;
+    let noteTimer = null;
+    let stepIdx = 0;
+
+    function playSoftPianoNote(freq) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.45);
+    }
+
+    function toggleMusic() {
+      isPlaying = !isPlaying;
+      const playBtn = document.getElementById("playPauseBtn");
+      const topBtn = document.getElementById("topMusicBtn");
+
+      if (isPlaying) {
+        playBtn.textContent = "⏸";
+        topBtn.classList.add("playing");
+        noteTimer = setInterval(() => {
+          const notes = TRACKS[trackIndex].notes;
+          playSoftPianoNote(notes[stepIdx % notes.length]);
+          stepIdx++;
+        }, 900);
+      } else {
+        playBtn.textContent = "▶";
+        topBtn.classList.remove("playing");
+        clearInterval(noteTimer);
+      }
+    }
+
+    document.getElementById("topMusicBtn").addEventListener("click", toggleMusic);
+
+    function updateTrackUI() {
+      document.getElementById("trackTitle").textContent = TRACKS[trackIndex].title;
+      document.getElementById("trackArtist").textContent = TRACKS[trackIndex].artist;
+      stepIdx = 0;
+    }
+
+    function nextTrack() {
+      trackIndex = (trackIndex + 1) % TRACKS.length;
+      updateTrackUI();
+    }
+
+    function prevTrack() {
+      trackIndex = (trackIndex - 1 + TRACKS.length) % TRACKS.length;
+      updateTrackUI();
+    }
+  </script>
+</body>
+</html>
